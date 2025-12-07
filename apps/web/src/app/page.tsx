@@ -136,6 +136,23 @@ export default function Home() {
     if (!address || address.length < 10) return address;
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
   };
+
+  const addMessage = async () => {
+    if (!input.trim()) return;
+    if (!conversationId || !address || !otherAddress) {
+      alert('Configure o endereço do parceiro antes de enviar mensagens');
+      return;
+    }
+
+    const newMessage = {
+      sender: address.slice(0, 6) + '...' || displayName,
+      text: input,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages((prev) => [...prev, newMessage]);
+    setInput('');
+  };
   
   if (!isMiniAppReady) {
     return (
