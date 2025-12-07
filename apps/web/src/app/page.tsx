@@ -194,6 +194,47 @@ export default function Home() {
     });
   };
 
+  const importConversation = () => {
+    if (!importCode.trim()) {
+      alert('Digite o código da conversa');
+      return;
+    }
+    
+    try {
+      const decoded = Buffer.from(importCode, 'base64').toString('utf8');
+      const conversationData = JSON.parse(decoded);
+      
+      if (!conversationData.messages || !Array.isArray(conversationData.messages)) {
+        throw new Error('Código inválido');
+      }
+      
+      const participants = conversationData.participants || [];
+      const isParticipant = participants.some((p: string) => 
+        p.toLowerCase() === address?.toLowerCase()
+      );
+      
+      if (!isParticipant && address) {
+        alert('⚠️ Você não está nos participantes desta conversa. Verifique o código.');
+        return;
+      }
+      
+      setMessages(conversationData.messages);
+      if (participants.length === 2) {
+        const partner = participants.find((p: string) => 
+          p.toLowerCase() !== address?.toLowerCase()
+        );
+        if (partner) setOtherAddress(partner);
+      }
+      
+      setShowImportDialog(false);
+      setImportCode('');
+      alert('✅ Conversa importada com sucesso!');
+    } catch (error) {
+      console.error('Erro ao importar:', error);
+      alert('❌ Código inválido. Verifique e tente novamente.');
+    }
+  };
+
   if (!isMiniAppReady) {
     return (
       <main className="flex-1">
