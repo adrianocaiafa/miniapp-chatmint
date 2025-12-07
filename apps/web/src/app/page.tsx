@@ -25,6 +25,8 @@ export default function Home() {
   const [conversationCode, setConversationCode] = useState<string>('');
   const [showImportDialog, setShowImportDialog] = useState(false);
   const [importCode, setImportCode] = useState('');
+  const [conversationId, setConversationId] = useState<string | null>(null);
+  const [isPolling, setIsPolling] = useState(false);
   
   // Wallet connection hooks
   const { address, isConnected, isConnecting } = useAccount();
