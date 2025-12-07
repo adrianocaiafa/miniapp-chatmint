@@ -171,11 +171,11 @@ export default function Home() {
   };
 
   const generateShareCode = () => {
-    if (messages.length === 0) {
+    if (!messages || messages.length === 0) {
       alert('Adicione mensagens antes de compartilhar');
       return;
     }
-    if (!otherAddress) {
+    if (!otherAddress || !address) {
       alert('Digite o endereço do parceiro antes de compartilhar');
       return;
     }
