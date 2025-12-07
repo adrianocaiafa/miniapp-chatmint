@@ -5,6 +5,13 @@ import { useState, useEffect } from "react";
 import { useAccount, useConnect, useSignMessage, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { parseAbi } from "viem";
 
+// ENDEREÇO DO CONTRATO (depois do deploy no Remix, troca aqui!)
+const CONTRACT_ADDRESS = '0x0000000000000000000000000000000000000000'; // ← Placeholder
+
+const ABI = parseAbi([
+  'function mintConversation(address[] participants, bytes[] signatures, string conversationJson) external',
+]);
+
 export default function Home() {
   const { context, isMiniAppReady } = useMiniApp();
   const [isAddingMiniApp, setIsAddingMiniApp] = useState(false);
