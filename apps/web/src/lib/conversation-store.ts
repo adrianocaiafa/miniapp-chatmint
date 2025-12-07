@@ -1,5 +1,6 @@
 // In-memory storage para conversas (MVP simples)
-// Em produção, usar Redis ou banco de dados
+// Em produção, usar Redis ou banco de dados para persistência
+// Conversas expiram após 24 horas
 
 type Message = {
   sender: string;
