@@ -170,7 +170,30 @@ export default function Home() {
       console.error('Erro ao enviar mensagem:', error);
     }
   };
-  
+
+  const generateShareCode = () => {
+    if (messages.length === 0) {
+      alert('Adicione mensagens antes de compartilhar');
+      return;
+    }
+    if (!otherAddress) {
+      alert('Digite o endereço do parceiro antes de compartilhar');
+      return;
+    }
+    
+    const conversationData = {
+      messages,
+      participants: [address!, otherAddress],
+      timestamp: Date.now(),
+    };
+    
+    const code = Buffer.from(JSON.stringify(conversationData)).toString('base64');
+    setConversationCode(code);
+    navigator.clipboard.writeText(code).then(() => {
+      alert('✅ Código da conversa copiado! Compartilhe com seu parceiro.');
+    });
+  };
+
   if (!isMiniAppReady) {
     return (
       <main className="flex-1">
