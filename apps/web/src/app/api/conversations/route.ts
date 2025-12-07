@@ -63,7 +63,13 @@ export async function POST(request: Request) {
       );
     }
     
-    // Valida que a conversaId corresponde aos participantes
+    // Valida que a conversationId corresponde aos participantes
+    if (participants.length !== 2) {
+      return NextResponse.json(
+        { error: "Exactly 2 participants are required" },
+        { status: 400 }
+      );
+    }
     const expectedId = getConversationId(participants[0], participants[1]);
     if (conversationId !== expectedId) {
       return NextResponse.json(
