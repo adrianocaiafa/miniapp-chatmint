@@ -16,6 +16,11 @@ export default function Home() {
   const { context, isMiniAppReady } = useMiniApp();
   const [isAddingMiniApp, setIsAddingMiniApp] = useState(false);
   const [addMiniAppMessage, setAddMiniAppMessage] = useState<string | null>(null);
+
+  // Chat state
+  const [messages, setMessages] = useState<{ sender: string; text: string; time: string }[]>([]);
+  const [input, setInput] = useState('');
+  const [otherAddress, setOtherAddress] = useState('');
   
   // Wallet connection hooks
   const { address, isConnected, isConnecting } = useAccount();
