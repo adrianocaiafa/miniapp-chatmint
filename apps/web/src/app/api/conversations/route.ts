@@ -17,7 +17,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const conversationId = searchParams.get("conversationId");
     
-    if (!conversationId) {
+    if (!conversationId || conversationId.trim().length === 0) {
       return NextResponse.json(
         { error: "conversationId is required" },
         { status: 400 }
