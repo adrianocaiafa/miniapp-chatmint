@@ -54,6 +54,26 @@ export default function Home() {
   const displayName = user?.displayName || user?.username || "User";
   const username = user?.username || "@user";
   const pfpUrl = user?.pfpUrl;
+  // Tenta obter FID de múltiplas fontes
+  const userFid = user?.fid || context?.user?.fid || context?.client?.fid || context?.user?.id;
+
+  // Registra FID + endereço quando disponível
+  useEffect(() => {
+    if (walletAddress && walletAddress.startsWith('0x') && walletAddress.length === 42) {
+      if (userFid && typeof userFid === 'number') {
+        fetch('/api/users/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            address: walletAddress,
+            fid: userFid,
+          }),
+        }).catch(error => {
+          console.error('Erro ao registrar FID:', error);
+        });
+      }
+    }
+  }, [walletAddress, userFid]);
   
   // Format wallet address to show first 6 and last 4 characters
   const formatAddress = (address: string) => {
