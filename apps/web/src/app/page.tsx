@@ -22,6 +22,9 @@ export default function Home() {
   const { connect, connectors } = useConnect();
   const { signMessageAsync } = useSignMessage();
   const { writeContract, data: hash, isPending } = useWriteContract();
+  const { isLoading: isConfirming, isSuccess: isConfirmed } = useWaitForTransactionReceipt({
+    hash,
+  });
   
   // Auto-connect wallet when miniapp is ready
   useEffect(() => {
