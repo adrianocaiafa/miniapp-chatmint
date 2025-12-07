@@ -279,6 +279,8 @@ export default function Home() {
 
   const isMinting = isPending || isConfirming;
 
+  // Helper function for address formatting
+
   if (!isMiniAppReady) {
     return (
       <main className="flex-1">
