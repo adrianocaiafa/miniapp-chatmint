@@ -90,6 +90,33 @@ export default function Home() {
   }, [address, otherAddress]);
 
   // Format wallet address to show first 6 and last 4 characters
+  // Polling para buscar novas mensagens
+  useEffect(() => {
+    if (!conversationId || !isPolling) return;
+
+    const fetchMessages = async () => {
+      try {
+        const response = await fetch(`/api/conversations?conversationId=${conversationId}`);
+        if (response.ok) {
+          const data = await response.json();
+          if (data.messages && Array.isArray(data.messages)) {
+            setMessages(data.messages);
+            if (data.messages.length >= 1) {
+              setShowMint(true);
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Erro ao buscar mensagens:', error);
+      }
+    };
+
+    fetchMessages();
+    const interval = setInterval(fetchMessages, 2000);
+    return () => clearInterval(interval);
+  }, [conversationId, isPolling]);
+
+  // Format wallet address to show first 6 and last 4 characters
   const formatAddress = (address: string) => {
     if (!address || address.length < 10) return address;
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
