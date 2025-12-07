@@ -89,7 +89,6 @@ export default function Home() {
     }
   }, [address, otherAddress]);
 
-  // Format wallet address to show first 6 and last 4 characters
   // Polling para buscar novas mensagens
   useEffect(() => {
     if (!conversationId || !isPolling) return;
