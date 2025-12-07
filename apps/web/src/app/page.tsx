@@ -3,6 +3,7 @@ import { useMiniApp } from "@/contexts/miniapp-context";
 import { sdk } from "@farcaster/frame-sdk";
 import { useState, useEffect } from "react";
 import { useAccount, useConnect, useSignMessage, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
+import { parseAbi } from "viem";
 
 export default function Home() {
   const { context, isMiniAppReady } = useMiniApp();
