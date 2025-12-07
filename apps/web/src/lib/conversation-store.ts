@@ -79,3 +79,8 @@ export function cleanupExpiredConversations(): void {
   }
 }
 
+// Helper para obter todas as conversas (debugging)
+export function getAllConversations(): Conversation[] {
+  return Array.from(conversationStore.values());
+}
+
