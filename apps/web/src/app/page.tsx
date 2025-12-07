@@ -21,6 +21,10 @@ export default function Home() {
   const [messages, setMessages] = useState<{ sender: string; text: string; time: string }[]>([]);
   const [input, setInput] = useState('');
   const [otherAddress, setOtherAddress] = useState('');
+  const [showMint, setShowMint] = useState(false);
+  const [conversationCode, setConversationCode] = useState<string>('');
+  const [showImportDialog, setShowImportDialog] = useState(false);
+  const [importCode, setImportCode] = useState('');
   
   // Wallet connection hooks
   const { address, isConnected, isConnecting } = useAccount();
