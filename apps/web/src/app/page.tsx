@@ -152,6 +152,23 @@ export default function Home() {
 
     setMessages((prev) => [...prev, newMessage]);
     setInput('');
+    
+    if (conversationCode) setConversationCode('');
+
+    try {
+      await fetch('/api/conversations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          conversationId,
+          participants: [address, otherAddress],
+          message: newMessage,
+          senderAddress: address,
+        }),
+      });
+    } catch (error) {
+      console.error('Erro ao enviar mensagem:', error);
+    }
   };
   
   if (!isMiniAppReady) {
