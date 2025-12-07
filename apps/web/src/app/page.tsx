@@ -117,6 +117,21 @@ export default function Home() {
   }, [conversationId, isPolling]);
 
   // Format wallet address to show first 6 and last 4 characters
+  // Mostra o botão de mint quando há pelo menos 1 mensagem
+  useEffect(() => {
+    if (messages.length >= 1) {
+      setShowMint(true);
+    }
+  }, [messages.length]);
+
+  // Efeito para mostrar alerta quando a transação for confirmada
+  useEffect(() => {
+    if (isConfirmed && hash) {
+      alert(`✅ NFT mintado com sucesso!\n\nTransação: ${hash}\n\nSua conversa foi selada na blockchain Celo!`);
+    }
+  }, [isConfirmed, hash]);
+
+  // Format wallet address to show first 6 and last 4 characters
   const formatAddress = (address: string) => {
     if (!address || address.length < 10) return address;
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
