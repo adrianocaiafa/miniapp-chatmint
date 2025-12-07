@@ -262,6 +262,7 @@ export default function Home() {
       const signature = await signMessageAsync({ message: messageHash });
       const signatures = [signature];
 
+      // Envia transação para mintar NFT da conversa
       writeContract({
         address: CONTRACT_ADDRESS as `0x${string}`,
         abi: ABI,
