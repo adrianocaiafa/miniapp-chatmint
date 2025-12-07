@@ -235,6 +235,23 @@ export default function Home() {
     }
   };
 
+  const sealAndMint = async () => {
+    if (!otherAddress || !otherAddress.startsWith('0x') || otherAddress.length !== 42) {
+      alert('Por favor, digite um endereço Celo válido do parceiro');
+      return;
+    }
+
+    if (otherAddress.toLowerCase() === address?.toLowerCase()) {
+      alert('O endereço do parceiro não pode ser o mesmo que o seu endereço');
+      return;
+    }
+
+    if (messages.length === 0) {
+      alert('Adicione pelo menos uma mensagem antes de mintar');
+      return;
+    }
+  };
+
   if (!isMiniAppReady) {
     return (
       <main className="flex-1">
