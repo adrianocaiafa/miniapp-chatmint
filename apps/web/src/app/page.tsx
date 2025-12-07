@@ -20,6 +20,7 @@ export default function Home() {
   // Wallet connection hooks
   const { address, isConnected, isConnecting } = useAccount();
   const { connect, connectors } = useConnect();
+  const { signMessageAsync } = useSignMessage();
   
   // Auto-connect wallet when miniapp is ready
   useEffect(() => {
