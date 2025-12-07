@@ -250,7 +250,35 @@ export default function Home() {
       alert('Adicione pelo menos uma mensagem antes de mintar');
       return;
     }
+
+    try {
+      const conversationData = {
+        messages,
+        participants: [address!, otherAddress],
+        timestamp: Date.now(),
+      };
+      const convJson = JSON.stringify(conversationData);
+      const messageHash = `0x${Buffer.from(convJson, 'utf8').toString('hex')}` as `0x${string}`;
+
+      const signature = await signMessageAsync({ message: messageHash });
+      const signatures = [signature];
+
+      writeContract({
+        address: CONTRACT_ADDRESS as `0x${string}`,
+        abi: ABI,
+        functionName: 'mintConversation',
+        args: [[address! as `0x${string}`, otherAddress as `0x${string}`], signatures, convJson],
+      });
+    } catch (error: any) {
+      console.error('Erro no mint:', error);
+      const errorMessage = error?.shortMessage || error?.message || 'Transação cancelada';
+      if (!errorMessage.includes('cancelado') && !errorMessage.includes('rejeitado')) {
+        alert('Erro ao mintar: ' + errorMessage);
+      }
+    }
   };
+
+  const isMinting = isPending || isConfirming;
 
   if (!isMiniAppReady) {
     return (
