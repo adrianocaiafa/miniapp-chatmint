@@ -257,6 +257,7 @@ export default function Home() {
         timestamp: Date.now(),
       };
       const convJson = JSON.stringify(conversationData);
+      // Gera hash da conversa para assinatura
       const messageHash = `0x${Buffer.from(convJson, 'utf8').toString('hex')}` as `0x${string}`;
 
       const signature = await signMessageAsync({ message: messageHash });
