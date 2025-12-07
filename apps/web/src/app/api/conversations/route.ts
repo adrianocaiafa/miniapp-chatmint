@@ -11,6 +11,7 @@ import { sendFrameNotification } from "@/lib/notification-client";
 // GET - Buscar mensagens de uma conversa
 export async function GET(request: Request) {
   try {
+    // Limpa conversas expiradas antes de buscar
     cleanupExpiredConversations();
     
     const { searchParams } = new URL(request.url);
