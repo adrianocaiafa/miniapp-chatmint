@@ -75,6 +75,20 @@ export default function Home() {
     }
   }, [walletAddress, userFid]);
   
+  // Gera conversationId quando ambos endereços estão presentes
+  useEffect(() => {
+    if (address && otherAddress && otherAddress.startsWith('0x') && otherAddress.length === 42) {
+      const sorted = [address.toLowerCase(), otherAddress.toLowerCase()].sort();
+      const combined = sorted.join('|');
+      const id = Buffer.from(combined).toString('base64').slice(0, 32);
+      setConversationId(id);
+      setIsPolling(true);
+    } else {
+      setConversationId(null);
+      setIsPolling(false);
+    }
+  }, [address, otherAddress]);
+
   // Format wallet address to show first 6 and last 4 characters
   const formatAddress = (address: string) => {
     if (!address || address.length < 10) return address;
