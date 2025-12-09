@@ -26,9 +26,12 @@ importers:
       '@farcaster/frame-sdk':
         specifier: ^0.0.61
         version: 0.0.61(typescript@5.9.3)(zod@3.25.76)
+      '@farcaster/miniapp-sdk':
+        specifier: ^0.2.1
+        version: 0.2.1(typescript@5.9.3)(zod@3.25.76)
       '@farcaster/miniapp-wagmi-connector':
         specifier: latest
-        version: 1.1.0(@farcaster/miniapp-sdk@0.2.1)(@wagmi/core@2.22.1)(viem@2.41.2)
+        version: 1.1.0(@farcaster/miniapp-sdk@0.2.1)(@wagmi/core@3.0.0)(viem@2.41.2)
       '@farcaster/quick-auth':
         specifier: latest
         version: 0.0.8(typescript@5.9.3)
@@ -44,6 +47,9 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.64.2
         version: 5.90.12(react@18.3.1)
+      '@wagmi/core':
+        specifier: ^3.0.0
+        version: 3.0.0(@types/react@18.3.27)(react@18.3.1)(typescript@5.9.3)(viem@2.41.2)
       class-variance-authority:
         specifier: ^0.7.0
         version: 0.7.1
@@ -393,7 +399,7 @@ packages:
       - zod
     dev: false
 
-  /@farcaster/miniapp-wagmi-connector@1.1.0(@farcaster/miniapp-sdk@0.2.1)(@wagmi/core@2.22.1)(viem@2.41.2):
+  /@farcaster/miniapp-wagmi-connector@1.1.0(@farcaster/miniapp-sdk@0.2.1)(@wagmi/core@3.0.0)(viem@2.41.2):
     resolution: {integrity: sha512-gf0nDx9nNJ6hJXbFBCgiTitb0eEqBvCU/njcyTXf7ebZhT0pzOrarOod2dkeisU5Py+WWjFyOVcqmeo4G3IvDA==}
     peerDependencies:
       '@farcaster/miniapp-sdk': ^0.2.0
@@ -401,7 +407,7 @@ packages:
       viem: ^2.21.55
     dependencies:
       '@farcaster/miniapp-sdk': 0.2.1(typescript@5.9.3)(zod@3.25.76)
-      '@wagmi/core': 2.22.1(@types/react@18.3.27)(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0)(viem@2.41.2)
+      '@wagmi/core': 3.0.0(@types/react@18.3.27)(react@18.3.1)(typescript@5.9.3)(viem@2.41.2)
       viem: 2.41.2(typescript@5.9.3)(zod@3.25.76)
     dev: false
 
@@ -2767,6 +2773,30 @@ packages:
     peerDependencies:
       '@tanstack/query-core': '>=5.0.0'
       typescript: '>=5.0.4'
+      viem: 2.x
+    peerDependenciesMeta:
+      '@tanstack/query-core':
+        optional: true
+      typescript:
+        optional: true
+    dependencies:
+      eventemitter3: 5.0.1
+      mipd: 0.0.7(typescript@5.9.3)
+      typescript: 5.9.3
+      viem: 2.41.2(typescript@5.9.3)(zod@3.25.76)
+      zustand: 5.0.0(@types/react@18.3.27)(react@18.3.1)(use-sync-external-store@1.4.0)
+    transitivePeerDependencies:
+      - '@types/react'
+      - immer
+      - react
+      - use-sync-external-store
+    dev: false
+
+  /@wagmi/core@3.0.0(@types/react@18.3.27)(react@18.3.1)(typescript@5.9.3)(viem@2.41.2):
+    resolution: {integrity: sha512-wOn8jwB9GNYTdrc4CP/huf1aAhDoQ5GKl5OhxGBZx9X4qE+wReW05dTcurEc+XBl9B/ZVis2JdXVU3ZiYqyS8Q==}
+    peerDependencies:
+      '@tanstack/query-core': '>=5.0.0'
+      typescript: '>=5.7.3'
       viem: 2.x
     peerDependenciesMeta:
       '@tanstack/query-core':

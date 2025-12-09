@@ -40,3 +40,27 @@ export function getAllNotificationDetails(): Array<{fid: string, details: FrameN
   }
   return result;
 }
+
+// Mapeamento de endereço para FID (para enviar notificações)
+const addressToFidStore = new Map<string, number>();
+
+const addressToFidKey = "farcaster:address-to-fid";
+
+function getAddressToFidKey(address: string): string {
+  return `${addressToFidKey}:${address.toLowerCase()}`;
+}
+
+export async function setAddressToFidMapping(
+  address: string,
+  fid: number
+): Promise<void> {
+  const key = getAddressToFidKey(address);
+  addressToFidStore.set(key, fid);
+}
+
+export async function getFidByAddress(
+  address: string
+): Promise<number | null> {
+  const key = getAddressToFidKey(address);
+  return addressToFidStore.get(key) || null;
+}
